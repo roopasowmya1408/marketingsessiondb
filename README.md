@@ -2,7 +2,7 @@
 
 A responsive, dark-themed trading session dashboard with live clocks for New York, the United Kingdom, and India, plus a New York-time alarm, countdown timer, and stopwatch.
 
-Create multiple alarms and manage them from the visible alarm list. Alarms use New York time and ring while the page is open; timers also stop when the page is closed.
+Create multiple alarms and manage them from the visible alarm list. Alarms use New York time and repeat their ringtone until dismissed while the page is open. Use **Test sound** to check browser audio; keep the tab/site unmuted and your device awake. Timers also stop when the page is closed.
 
 ## Deploy
 - **GitHub:** Create a repository, upload the contents of this ZIP, and commit.
