@@ -16,6 +16,8 @@ h2{font-size:clamp(24px,4vw,34px);letter-spacing:-.045em;line-height:1.15;margin
 @keyframes alarm-flash{to{box-shadow:0 0 28px #f6d58a66}}
 @media(max-width:700px){.wrap{padding:22px 14px 38px}.clock-grid{gap:8px}.clock{padding:13px 11px;border-radius:14px}.time{font-size:clamp(19px,5vw,27px)}.zone{font-size:9px;letter-spacing:.08em}.flag{font-size:15px}.tools{padding:15px}.tool-row{align-items:flex-start;flex-direction:column}.tool-controls{align-items:flex-end}.alarm-composer{grid-template-columns:1fr;align-items:stretch}.alarm-time-input{min-width:0;font-size:28px}.candle-countdown{text-align:left}.alarm-item{align-items:flex-start}.alarm-item-meta{align-items:flex-end;flex-direction:column;gap:8px}}
 @media(max-width:390px){.clock-grid{grid-template-columns:1fr;gap:8px}.clock{display:flex;align-items:center;justify-content:space-between}.time{margin:0}.date{display:none}.alarm-item{padding:11px}.alarm-item .tool-button{min-width:0;padding:8px 10px}}
+.candle-countdown{justify-self:end;display:inline-block;width:max-content;max-width:100%;margin:0;border:0;border-radius:9px;background:linear-gradient(120deg,#203b30,#263a48);color:var(--green);padding:11px 15px;font-size:15px;font-weight:700;text-align:center;font-variant-numeric:tabular-nums}
+@media(max-width:700px){.candle-countdown{justify-self:start;width:auto;text-align:left}}
 </style>
 </head>
 <body>
