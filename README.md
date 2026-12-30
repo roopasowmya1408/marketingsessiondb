@@ -1,6 +1,8 @@
 # Market Hours — Trading Session Dashboard
 
-A responsive, dark-themed trading session dashboard with live clocks for New York, the United Kingdom, and India.
+A responsive, dark-themed trading session dashboard with live clocks for New York, the United Kingdom, and India, plus an alarm, countdown timer, and stopwatch.
+
+The alarm uses New York time and can be set to any time. Alarms and timers ring while the page is open; they do not run after the page is closed.
 
 ## Deploy
 - **GitHub:** Create a repository, upload the contents of this ZIP, and commit.
