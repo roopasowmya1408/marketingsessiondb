@@ -1,8 +1,8 @@
 # Market Hours — Trading Session Dashboard
 
-A responsive, dark-themed trading session dashboard with live clocks for New York, the United Kingdom, and India, plus an alarm, countdown timer, and stopwatch.
+A responsive, dark-themed trading session dashboard with live clocks for New York, the United Kingdom, and India, plus a New York-time alarm, countdown timer, and stopwatch.
 
-The alarm uses New York time and can be set to any time. Alarms and timers ring while the page is open; they do not run after the page is closed.
+Create multiple alarms and manage them from the visible alarm list. Alarms use New York time and ring while the page is open; timers also stop when the page is closed.
 
 ## Deploy
 - **GitHub:** Create a repository, upload the contents of this ZIP, and commit.
@@ -11,17 +11,4 @@ The alarm uses New York time and can be set to any time. Alarms and timers ring 
 
 No build step, API key, database, or environment variables are required.
 
-## Schedule
-The event labels and IST times are based on the handwritten reference:
-- 03:30 — Forex open
-- 04:30 — Futures open
-- 12:30 — UK killzone
-- 13:30 — UK open
-- 17:30 — NY pre-market
-- 18:30 — NY open
-- Hourly NY session markers through 00:30
-- 02:30 — Forex close reference
-
-The New York and UK times are calculated from `America/New_York` and `Europe/London` using the browser's timezone database, so daylight-saving changes are handled automatically. The highlighted row and “Happening now” panel follow the current IST time.
-
-**Important:** Please verify the handwritten event times before relying on them for trading. This is a time-reference tool, not financial advice or a broker/exchange feed.
+The “Happening now” indicator uses the handwritten IST event times. Verify the schedule before relying on it for trading; this is a time-reference tool, not financial advice or a broker/exchange feed.
