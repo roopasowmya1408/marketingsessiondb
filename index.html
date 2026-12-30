@@ -32,11 +32,10 @@ h2{font-size:clamp(24px,4vw,34px);letter-spacing:-.045em;line-height:1.15;margin
       <article class="clock"><div class="clock-head"><span class="zone">United Kingdom</span><span class="flag">🇬🇧</span></div><div class="time" id="uk-time">--:--:--</div><div class="date" id="uk-date">Loading…</div></article>
     </section>
 
-    <section class="tools" aria-label="Alarm, timer and stopwatch">
+    <section class="tools" aria-label="Alarm and timer">
       <div class="tool-tabs" role="group" aria-label="Choose a time tool">
         <button class="tool-tab" type="button" data-tool-tab="alarm" aria-pressed="true">Alarm</button>
         <button class="tool-tab" type="button" data-tool-tab="timer" aria-pressed="false">Timer</button>
-        <button class="tool-tab" type="button" data-tool-tab="stopwatch" aria-pressed="false">Stopwatch</button>
       </div>
       <div class="tool-content" id="alarm-tool">
         <div class="alarm-composer">
@@ -70,18 +69,6 @@ h2{font-size:clamp(24px,4vw,34px);letter-spacing:-.045em;line-height:1.15;margin
         <p class="tool-display" id="timer-display" aria-live="off">05:00</p>
         <p class="tool-status" id="timer-status" aria-live="polite">Ready when you are.</p>
       </div>
-      <div class="tool-content" id="stopwatch-tool" hidden>
-        <div class="tool-row">
-          <div><h3>Stopwatch</h3><p class="tool-copy">Start, pause, or reset your elapsed time.</p></div>
-          <div class="tool-controls">
-            <button class="tool-button primary" id="stopwatch-start" type="button">Start</button>
-            <button class="tool-button" id="stopwatch-pause" type="button" disabled>Pause</button>
-            <button class="tool-button" id="stopwatch-reset" type="button">Reset</button>
-          </div>
-        </div>
-        <p class="tool-display" id="stopwatch-display" aria-live="off">00:00.0</p>
-        <p class="tool-status" id="stopwatch-status" aria-live="polite">Ready when you are.</p>
-      </div>
     </section>
 
   </main>
@@ -93,7 +80,7 @@ function clock(id,dateId,zone){const now=new Date();document.getElementById(id).
 function partsInZone(date,zone){const p=new Intl.DateTimeFormat("en-GB",{timeZone:zone,hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(date);return {hour:+p.find(x=>x.type==="hour").value,minute:+p.find(x=>x.type==="minute").value};}
 function timeOnDate(date,zone,hhmm){const [h,m]=hhmm.split(":").map(Number);const target=new Date(date);const current=partsInZone(target,zone);let guess=target.getTime()+((h-current.hour)*60+(m-current.minute))*60000;for(let i=0;i<2;i++){const got=partsInZone(new Date(guess),zone);guess+=((h-got.hour)*60+(m-got.minute))*60000;}return new Date(guess);}
 const alarmInput=document.getElementById("alarm-time"),alarmStatus=document.getElementById("alarm-status"),alarmList=document.getElementById("alarm-list"),alarmCount=document.getElementById("alarm-count");
-const alarms=[];let nextAlarmId=1,alarmAudioContext=null,alarmRingtoneBuffer=null,alarmRingtoneSource=null,alarmRingtoneGain=null,alarmRingtoneStarting=false,timerRinging=false,timerRemaining=300000,timerEndsAt=null,stopwatchElapsed=0,stopwatchStartedAt=null;
+const alarms=[];let nextAlarmId=1,alarmAudioContext=null,alarmRingtoneBuffer=null,alarmRingtoneSource=null,alarmRingtoneGain=null,alarmRingtoneStarting=false,timerRinging=false,timerRemaining=300000,timerEndsAt=null;
 function localDateParts(date,zone){const parts=new Intl.DateTimeFormat("en-US",{timeZone:zone,year:"numeric",month:"numeric",day:"numeric"}).formatToParts(date);return {year:+parts.find(part=>part.type==="year").value,month:+parts.find(part=>part.type==="month").value,day:+parts.find(part=>part.type==="day").value};}
 function nextAlarmDate(hhmm,now=new Date()){let target=timeOnDate(now,zones.ny,hhmm);if(target<=now){const {year,month,day}=localDateParts(now,zones.ny);const nextDate=new Date(Date.UTC(year,month-1,day+1,12));target=timeOnDate(nextDate,zones.ny,hhmm);}return target;}
 function nyTime(date,options={}){return fmt(date,zones.ny,{hour:"2-digit",minute:"2-digit",hour12:true,...options});}
@@ -130,7 +117,6 @@ function renderTools(now=Date.now()){
  const timerDisplay=document.getElementById("timer-display"),timerStatus=document.getElementById("timer-status");
  if(timerEndsAt){timerRemaining=Math.max(0,timerEndsAt-now);if(timerRemaining===0){timerEndsAt=null;timerRinging=true;timerStart.disabled=false;timerPause.disabled=true;timerDismiss.hidden=false;timerStatus.classList.add("is-ringing");timerDisplay.classList.add("complete");timerStatus.textContent="Time's up! Ringtone will continue until dismissed.";startAlarmRingtone().then(playing=>{if(!playing&&timerRinging)timerStatus.textContent="Timer ended, but browser audio is blocked. Check the browser tab/site and device sound settings.";});}}
  timerDisplay.textContent=formatDuration(timerRemaining);
- const stopwatchNow=stopwatchElapsed+(stopwatchStartedAt?now-stopwatchStartedAt:0),totalTenths=Math.floor(stopwatchNow/100);document.getElementById("stopwatch-display").textContent=`${String(Math.floor(totalTenths/600)).padStart(2,"0")}:${String(Math.floor(totalTenths/10)%60).padStart(2,"0")}.${totalTenths%10}`;
 }
 document.querySelectorAll("[data-tool-tab]").forEach(button=>button.addEventListener("click",()=>{document.querySelectorAll("[data-tool-tab]").forEach(tab=>tab.setAttribute("aria-pressed",String(tab===button)));document.querySelectorAll(".tool-content").forEach(panel=>panel.hidden=panel.id!==`${button.dataset.toolTab}-tool`);}));
 function syncAlarmAudio(){prepareAlarmAudio();}
@@ -145,9 +131,6 @@ timerPause.addEventListener("click",()=>{if(!timerEndsAt)return;timerRemaining=M
 function updateTimerFromInputs(){if(timerEndsAt)return;const minutes=Number(timerMinutes.value),seconds=Number(timerSeconds.value);timerRemaining=Number.isInteger(minutes)&&minutes>=0&&minutes<=999&&Number.isInteger(seconds)&&seconds>=0&&seconds<=59?(minutes*60+seconds)*1000:0;timerDisplay.classList.remove("complete");timerDisplay.textContent=formatDuration(timerRemaining);timerStatus.textContent="Ready when you are.";}
 timerMinutes.addEventListener("input",updateTimerFromInputs);timerSeconds.addEventListener("input",updateTimerFromInputs);
 document.getElementById("timer-reset").addEventListener("click",()=>{if(timerRinging)dismissTimerRingtone();timerEndsAt=null;updateTimerFromInputs();timerStart.disabled=false;timerPause.disabled=true;timerStatus.textContent="Timer reset.";renderTools();});
-document.getElementById("stopwatch-start").addEventListener("click",()=>{if(stopwatchStartedAt)return;stopwatchStartedAt=Date.now();document.getElementById("stopwatch-start").disabled=true;document.getElementById("stopwatch-pause").disabled=false;document.getElementById("stopwatch-status").textContent="Stopwatch running.";});
-document.getElementById("stopwatch-pause").addEventListener("click",()=>{if(!stopwatchStartedAt)return;stopwatchElapsed+=Date.now()-stopwatchStartedAt;stopwatchStartedAt=null;document.getElementById("stopwatch-start").disabled=false;document.getElementById("stopwatch-pause").disabled=true;document.getElementById("stopwatch-status").textContent="Stopwatch paused.";renderTools();});
-document.getElementById("stopwatch-reset").addEventListener("click",()=>{stopwatchElapsed=0;stopwatchStartedAt=null;document.getElementById("stopwatch-start").disabled=false;document.getElementById("stopwatch-pause").disabled=true;document.getElementById("stopwatch-status").textContent="Stopwatch reset.";renderTools();});
 const initialAlarmDate=new Date();initialAlarmDate.setSeconds(0,0);initialAlarmDate.setMinutes(initialAlarmDate.getMinutes()+1);alarmInput.value=fmt(initialAlarmDate,zones.ny,{hour:"2-digit",minute:"2-digit",hourCycle:"h23"});
 renderAlarmList();
 function render(){clock("ny-time","ny-date",zones.ny);clock("uk-time","uk-date",zones.uk);clock("in-time","in-date",zones.ist);}
